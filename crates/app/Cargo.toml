@@ -1,0 +1,33 @@
+[package]
+name = "ventas"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+
+[lib]
+name = "ventas_app"
+crate-type = ["lib", "cdylib"]
+
+[[bin]]
+name = "ventas"
+path = "src/main.rs"
+
+[dependencies]
+ventas-nucleo = { path = "../nucleo" }
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+qrcode.workspace = true
+image.workspace = true
+egui = "0.38.1"
+egui_extras = "0.38.1"
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "x11", "wayland", "default_fonts"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+rfd = "0.18"
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["android-native-activity"] }
+winit = { version = "0.30", default-features = false }
+jni = "0.22"
+rxing = { version = "0.8", default-features = false }

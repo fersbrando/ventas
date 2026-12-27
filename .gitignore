@@ -1,0 +1,9 @@
+/target
+/entrega
+/.herramientas
+*.p12
+*.key
+*.crt
+*.csr
+*.ventas
+*.db
